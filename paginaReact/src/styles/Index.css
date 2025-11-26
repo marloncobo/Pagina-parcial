@@ -1,0 +1,180 @@
+/* ===== Índice Java — transparente galáctico ===== */
+
+:root {
+  --text: #e8e4ff;          /* texto claro */
+  --muted: #a6a1c7;         /* texto secundario */
+  --accent: #8b5cf6;        /* violeta brillante */
+  --accent-2: #6d28d9;      /* violeta profundo */
+  --border: rgba(139, 92, 246, 0.25); /* borde translúcido */
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
+}
+
+/* ===== CONTENEDOR ===== */
+.ji-wrap {
+  padding: 80px 16px;
+  line-height: 1.65;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(6px);
+}
+
+/* ===== LISTA DEL ACORDEÓN ===== */
+.ji-accordion {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+/* ===== TARJETAS ===== */
+.ji-item {
+  background: rgba(18, 18, 30, 0.35); /* translúcido */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.2s ease, border-color 0.3s ease, background 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.ji-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.4);
+  background: rgba(25, 20, 40, 0.45);
+}
+
+/* ===== CABECERA CLICKEABLE ===== */
+.ji-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.ji-trigger:hover {
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.ji-title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.4px;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(155,117,255,0.35);
+}
+
+/* ===== ICONO CHEVRON ===== */
+.ji-chevron {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform 0.25s ease, background 0.3s ease, color 0.3s ease;
+}
+.ji-item.is-open .ji-chevron {
+  transform: rotate(180deg);
+  background: rgba(139, 92, 246, 0.25);
+  color: #fff;
+}
+
+/* ===== PANEL ===== */
+.ji-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.25s ease,
+    padding 0.25s ease;
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
+  background: rgba(10, 10, 20, 0.3);
+  backdrop-filter: blur(12px);
+}
+.ji-item.is-open .ji-panel {
+  max-height: 240px;
+  opacity: 1;
+  padding: 16px 20px 20px;
+  box-shadow: inset 0 0 25px rgba(139, 92, 246, 0.1);
+}
+
+/* ===== TEXTO DEL PANEL ===== */
+.ji-desc {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ===== BOTÓN “VER LECCIÓN” ===== */
+.ji-cta {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+}
+.ji-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
+  opacity: 0.98;
+}
+
+/* ===== DETALLE DE BORDE CUANDO ESTÁ ABIERTO ===== */
+.ji-item.is-open {
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.2);
+}
+
+/* ===== TÍTULO ===== */
+.ji-wrap h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4.2vw, 40px);
+  color: #fff;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+  letter-spacing: 0.6px;
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+  .ji-item,
+  .ji-panel,
+  .ji-cta,
+  .ji-chevron {
+    transition: none;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 720px) {
+  .ji-trigger {
+    padding: 16px;
+  }
+  .ji-panel {
+    padding: 0 16px;
+  }
+  .ji-item.is-open .ji-panel {
+    padding: 14px 16px 18px;
+  }
+}

@@ -1,0 +1,152 @@
+/* ===== NAVBAR GALÁCTICO — Transparente + Neon Cósmico ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background:
+    radial-gradient(900px 300px at 10% 0%, rgba(139, 92, 246, 0.08), transparent 70%),
+    rgba(12, 12, 20, 0.35);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(155, 132, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: backdrop-filter 0.3s ease, background 0.3s ease;
+}
+
+.navbar:hover {
+  background:
+    radial-gradient(800px 300px at 12% 0%, rgba(167, 139, 250, 0.15), transparent 70%),
+    rgba(20, 20, 35, 0.45);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* ===== CONTENEDOR ===== */
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: #dcd3ff;
+  letter-spacing: 0.4px;
+  text-shadow: 0 0 14px rgba(155, 132, 255, 0.6);
+  transition: text-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.navbar-logo:hover {
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.9);
+  transform: scale(1.05);
+}
+
+/* ===== MENÚ ===== */
+.navbar-menu {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Enlaces base */
+.navbar-menu a {
+  position: relative;
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 14px;
+  color: #bcb4e8;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Brillo suave al pasar */
+.navbar-menu a:hover {
+  color: #fff;
+  background: rgba(167, 139, 250, 0.15);
+  border-color: rgba(155, 132, 255, 0.3);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ===== BOTÓN ACTIVO — Degradado animado galáctico ===== */
+.navbar-menu a.active,
+.navbar-menu a[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #22d3ee,
+    #a855f7,
+    #ec4899,
+    #38bdf8
+  );
+  background-size: 400% 400%;
+  animation: galaxyFlow 6s ease infinite, glowPulse 2.5s ease-in-out infinite;
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 0 25px rgba(167, 139, 250, 0.4), 0 0 12px rgba(34, 211, 238, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes galaxyFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4),
+                0 0 8px rgba(34, 211, 238, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(236, 72, 153, 0.55),
+                0 0 16px rgba(167, 139, 250, 0.4);
+  }
+}
+
+/* ===== EFECTO DE LUZ INFERIOR ===== */
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #8b5cf6, #22d3ee, #ec4899, transparent);
+  opacity: 0.4;
+  animation: glowMove 10s linear infinite;
+}
+
+@keyframes glowMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 880px) {
+  .navbar-container { padding: 12px 16px; }
+  .navbar-menu a { padding: 8px 10px; font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .navbar-logo { font-size: 15px; }
+  .navbar-menu { gap: 6px; }
+}

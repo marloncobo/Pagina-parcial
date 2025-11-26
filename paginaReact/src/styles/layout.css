@@ -1,0 +1,107 @@
+/* ===== Editorial Dark Minimal ===== */
+:root{
+  --text-1:#e9ebf3;         /* texto principal */
+  --text-2:#b9bfcd;         /* texto secundario */
+  --line:#202534;           /* separador ultra sutil */
+  --accent:#b7a7ff;         /* morado tenue para código y hovers */
+}
+
+.tl-article{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 16px 80px;
+  color: var(--text-1);
+  line-height: 1.7;
+}
+
+/* Hero sin cajas */
+.tl-hero{ padding: 0; }
+.tl-title{
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5); /* ✨ efecto glow morado */
+}
+.tl-intro{
+  margin: 0 0 28px;
+  max-width: 72ch;
+  color: var(--text-2);
+  font-size: clamp(15px,1.5vw,17px);
+}
+
+/* Imagen y video sin marcos */
+.tl-media{ display:grid; place-items:center; margin: 16px 0 22px; }
+.tl-img{ width: min(400px,50%); border: none; border-radius: 10px; background: transparent; padding: 0; }
+
+.tl-video-wrap {
+  position: relative;
+  width: 70%;
+  margin: 28px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+.tl-video{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+/* Secciones */
+.tl-section{ margin-top: 32px; }
+.tl-section > * + *{ margin-top: 10px; }
+
+.tl-h2{
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5); /* ✨ mismo efecto para subtítulos */
+}
+.tl-p{ margin: 0; color: var(--text-2); max-width: 75ch; }
+
+/* Separador sutil opcional entre secciones */
+.tl-section + .tl-section{
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* ===== BLOQUES DE CÓDIGO ===== */
+.tl-code{
+  margin: 18px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid color-mix(in oklab, var(--accent) 55%, transparent);
+  color: #eef0ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow: auto;
+  white-space: pre;
+}
+
+.tl-code.lang-python code{ color:#f2f4ff; }
+.tl-code.lang-java   code{ color:#ffe8ee; }
+
+/* Recursos */
+.tl-resources{ margin-top: 36px; }
+.tl-h3{ margin: 0 0 8px; font-size: 18px; }
+.tl-list{ margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.tl-link{
+  color: var(--text-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.tl-link:hover{
+  color: var(--text-1);
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+/* Scrollbar discreta */
+.tl-code::-webkit-scrollbar{ height: 8px; }
+.tl-code::-webkit-scrollbar-thumb{ background:#2a3244; border-radius:999px; }
+
+/* Responsive */
+@media (max-width: 640px){
+  .tl-article{ padding: 28px 12px 56px; }
+  .tl-intro{ font-size: 15px; }
+}

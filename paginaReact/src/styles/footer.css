@@ -1,0 +1,46 @@
+.footer {
+  position: relative;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.95) 100%);
+  color: #e0e0e0; /* tono gris claro, más suave que el blanco */
+  text-align: center;
+  padding: 50px 20px;
+  margin-top: 80px;
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  box-shadow: 0 -4px 20px rgba(255, 255, 255, 0.05); /* sutil brillo superior */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px); /* efecto translúcido si el fondo tiene estrellas visibles */
+  overflow: hidden; /* para que las estrellas no sobresalgan */
+}
+
+/* ==== TEXTO ==== */
+.footer p {
+  margin: 6px 0;
+  font-size: 15px;
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+.footer p:hover {
+  opacity: 1;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(102, 77, 100, 0.4); /* brilla al pasar el mouse */
+}
+
+/* ==== EFECTO DE ESTRELLAS DE FONDO ==== */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('ruta/a/estrellas.png') repeat;
+  opacity: 0.2; /* controla qué tanto se notan las estrellas */
+  animation: starsMove 80s linear infinite;
+  z-index: -1;
+}
+
+/* ==== ANIMACIÓN DE MOVIMIENTO DE ESTRELLAS ==== */
+@keyframes starsMove {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}

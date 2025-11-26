@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Programación - Python y Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Aprende Programación</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Nivel:</span>
+                    <span id="level">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Puntos:</span>
+                    <span id="points">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Vidas:</span>
+                    <span id="lives">3</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="java">Java</button>
+                <button class="lang-btn" data-lang="python">Python</button>
+            </div>
+
+            <div class="question-container">
+                <div class="topic-badge" id="topic-badge">Tema: POO</div>
+                <div class="question" id="question"></div>
+                <div class="code-editor" id="code-editor">
+                    <textarea id="code-input" placeholder="Escribe tu código aquí..."></textarea>
+                </div>
+                <div class="options" id="options"></div>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div class="controls">
+                <button id="submit-btn" class="btn btn-primary">Enviar Respuesta</button>
+                <button id="hint-btn" class="btn btn-secondary">💡 Pista</button>
+                <button id="next-btn" class="btn btn-success" style="display: none;">Siguiente Pregunta</button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="level-up-modal" id="level-up-modal">
+            <div class="modal-content">
+                <h2>🎉 ¡Nivel Completado!</h2>
+                <p>Has subido al nivel <span id="new-level">2</span></p>
+                <p>La dificultad ha aumentado</p>
+                <button class="btn btn-primary" onclick="closeLevelUpModal()">Continuar</button>
+            </div>
+        </div>
+
+        <div class="game-over-modal" id="game-over-modal">
+            <div class="modal-content">
+                <h2>💀 Game Over</h2>
+                <p>Has alcanzado el nivel <span id="final-level">1</span></p>
+                <p>Puntos totales: <span id="final-points">0</span></p>
+                <button class="btn btn-primary" onclick="restartGame()">Reiniciar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+

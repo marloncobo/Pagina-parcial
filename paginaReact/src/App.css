@@ -1,0 +1,40 @@
+/* Fondo espacial global */
+body {
+  background: #060608;
+  overflow-x: hidden;
+}
+
+/* Capa de estrellas parallax */
+.stars, .stars2, .stars3 {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: -1;
+  background-repeat: repeat;
+  background-size: contain;
+  animation: moveStars 60s linear infinite;
+}
+
+.stars {
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.35;
+}
+
+.stars2 {
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.18;
+  animation-duration: 120s;
+}
+
+.stars3 {
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.1;
+  animation-duration: 200s;
+}
+
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}

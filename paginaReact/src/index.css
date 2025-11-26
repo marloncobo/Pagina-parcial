@@ -1,0 +1,23 @@
+:root{
+  --bg: #0b0b14;        /* fondo principal */
+  --surface: #12121d;   /* tarjetas / navbar */
+  --text: #dcd3ff;      /* texto base */
+  --muted: #a6a1c7;     /* texto secundario */
+  --accent: #8b5cf6;    /* acento morado */
+  --accent-2: #6d28d9;  /* acento profundo */
+  --border: #242437;    /* bordes suaves */
+
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+
+*{ box-sizing:border-box; }
+html,body,#root{ height:100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; display:block; }
